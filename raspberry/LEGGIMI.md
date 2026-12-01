@@ -24,6 +24,9 @@ AetherSDR si collega al Raspberry invece che all'exe sul PC.
   un interblocco hardware (TX inhibit / PTT dell'amplificatore) se usi alte potenze.
 
 ## Requisiti
+- **Scheda Dingtian configurata con *Input Mutual Control*** (Enable; ingresso I*n* ON → accendi R*n*,
+  spegni tutti gli altri relè). Senza questa configurazione le altre antenne non si spengono.
+  Istruzioni e verifica nel README principale, sezione *Preparazione della scheda Dingtian*.
 - Raspberry Pi con Raspberry Pi OS (Bookworm consigliato), in rete con la scheda relè
 - Indirizzo IP fisso (o prenotazione DHCP) per il Raspberry: AetherSDR deve sapere dove collegarsi
 - Porta 1883 libera (se usi già Mosquitto sul Raspberry, fermalo o cambia `mqtt_port`)

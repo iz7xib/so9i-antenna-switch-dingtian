@@ -38,10 +38,35 @@ Alimentatore 12 V (–) ──────────────────�
 ```
 Usare i contatti **NO**: a scheda spenta nessuna antenna è selezionata e tutte le porte sono a massa.
 
-## Preparazione della scheda Dingtian (pagina web)
-1. **Input Mutual Control** → *Enable*, e per ogni ingresso I*n*: *ON Action ON* = R*n*,
-   *ON Action OFF* = tutti gli altri relè. È questa tabella che spegne gli altri relè quando se ne accende uno:
-   i programmi la usano tramite il comando "Web Control" (`/api/v2/i_mutual_control_send.cgi`).
+## Preparazione della scheda Dingtian (pagina web) – obbligatoria
+> ⚠️ **Senza la configurazione *Input Mutual Control* il programma non funziona correttamente:**
+> accendendo un'antenna le altre **non** si spengono. Va fatta una sola volta sulla scheda
+> (sulla scheda usata per questo progetto è già configurata così).
+
+1. **Input Mutual Control** (menu della pagina web della scheda):
+   - *Input Mutual Control* = **Enable**
+   - per ogni ingresso **I1…I6**: quando l'ingresso va **ON** → **accendi R*n*** e **spegni tutti gli altri relè**
+
+     | Ingresso | Relè da accendere | Relè da spegnere |
+     |---|---|---|
+     | I1 | R1 | R2 R3 R4 R5 R6 (R7 R8) |
+     | I2 | R2 | R1 R3 R4 R5 R6 (R7 R8) |
+     | I3 | R3 | R1 R2 R4 R5 R6 (R7 R8) |
+     | I4 | R4 | R1 R2 R3 R5 R6 (R7 R8) |
+     | I5 | R5 | R1 R2 R3 R4 R6 (R7 R8) |
+     | I6 | R6 | R1 R2 R3 R4 R5 (R7 R8) |
+   - i campi *Remote Relay-Board* (IP delle schede remote) non servono e possono restare come sono
+   - premere **Save**
+
+   I programmi usano questa tabella tramite il comando "Web Control" (`/api/v2/i_mutual_control_send.cgi`):
+   un solo comando accende l'antenna scelta e la scheda spegne da sola le altre.
+
+   **Verifica:** dopo il login nella pagina web, aprire `http://<IP-scheda>/api/v2/i_mutual_control.cgi`;
+   per una scheda a 8 relè deve contenere
+   `"on_action_on":[[0],[1],[2],[3],[4],[5],...]` e
+   `"on_action_off":[[1,2,3,4,5,6,7],[0,2,3,4,5,6,7],...]` (relè numerati da 0).
+   Se il programma segnala *"La scheda ha rifiutato il comando (Input Mutual Control abilitato?)"*,
+   la funzione è disattivata.
 2. **Power Failure Recovery** disattivato: all'accensione tutti i relè restano spenti.
 3. Cambiare la password `admin/admin` (e aggiornarla nel file `.ini`); impostare un IP fisso o una prenotazione DHCP.
 
