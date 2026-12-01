@@ -1,0 +1,14 @@
+[Unit]
+Description=Commutatore antenne SO9I via scheda Dingtian (broker MQTT)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=antenna
+WorkingDirectory=/opt/antenna-server
+ExecStart=/usr/bin/mono /opt/antenna-server/AntennaServer.exe /opt/antenna-server/antenna-server.ini
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

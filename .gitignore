@@ -1,0 +1,15 @@
+# Eseguibili compilati: si pubblicano come allegati di una Release, non nel repository
+*.exe
+
+# Configurazione locale (contiene IP e password della scheda e del broker)
+AntennaSwitch.ini
+
+# Log e file temporanei
+*.log
+check.txt
+
+# Editor / sistema
+.vs/
+.vscode/
+Thumbs.db
+desktop.ini
