@@ -80,13 +80,26 @@ Usare i contatti **NO**: a scheda spenta nessuna antenna è selezionata e tutte 
 | `*.cs` | sorgenti (vedi *Compilazione*) |
 
 ## Uso della finestra
-- Pulsanti **1…6**: selezionano l'antenna (verde = attiva). Accanto al nome compaiono le bande associate.
-- **Tutte a massa**: spegne tutti i relè (azzurro = attivo).
-- Riga **Radio**: frequenza, banda e RX/TX ricevuti da AetherSDR; in TX i pulsanti sono disattivati.
-- **Cambio automatico per banda**: attiva/disattiva l'automatismo (giallo = antenna in attesa della fine del TX).
-- Riga in basso: stato del broker MQTT, client collegati, ultimo evento.
+- Riquadri **1…6**: selezionano l'antenna (verde + "IN USO" = attiva). Sotto il nome: relè e bande associate.
+- **0 – Tutte a massa**: spegne tutti i relè (azzurro = attivo).
+- Indicatori in alto: **Scheda** (online / non raggiungibile), **MQTT** (client collegati), **Radio**
+  (RX/TX, frequenza e banda da AetherSDR, rosso in TX). In TX i riquadri sono disattivati.
+- Interruttore **Cambio automatico per banda** (bordo giallo + "DOPO IL TX" = antenna in attesa della fine del TX).
+- In basso: antenna attiva e ultimo evento (i dettagli completi sono in `AntennaSwitch.log`).
+- I riquadri rispondono solo al tasto sinistro; il tasto destro apre il menu (*Impostazioni…*, *Apri il file di log*).
 
-Se cambia l'IP della scheda: chiudere il programma, modificare `host=` nel file `.ini`, riaprire.
+### Impostazioni
+Si aprono con il pulsante **⚙ Impostazioni** in alto a destra, con **F2** o dal menu del tasto destro.
+| Scheda | Contenuto |
+|---|---|
+| **Scheda** | IP, utente e password della scheda Dingtian, intervallo di lettura; **Prova connessione** |
+| **Antenne** | nomi delle 6 antenne |
+| **Bande** | blocco in TX, cambio automatico all'avvio, antenna per ogni banda |
+| **MQTT** | broker integrato on/off, indirizzo di ascolto, porta, utente/password, topic |
+
+**💾 Salva e riavvia** (in alto) scrive `AntennaSwitch.ini` e riapre il programma con i nuovi valori
+(AetherSDR si ricollega da solo). Il file viene riscritto per intero: eventuali commenti aggiunti a mano si perdono.
+Il file `.ini` resta comunque modificabile a mano a programma chiuso.
 
 ## Configurazione (`AntennaSwitch.ini`)
 | Chiave | Significato |
@@ -145,7 +158,7 @@ Poi nell'applet MQTT premere **On**. Nel log devono comparire `connessione TCP d
 set CSC=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe
 set COMMON=Settings.cs Bands.cs DingtianBoard.cs MqttBroker.cs AntennaController.cs
 
-%CSC% /codepage:65001 /target:winexe /out:AntennaSwitch.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll AntennaSwitch.cs %COMMON%
+%CSC% /codepage:65001 /target:winexe /out:AntennaSwitch.exe /r:System.Windows.Forms.dll /r:System.Drawing.dll AntennaSwitch.cs Theme.cs SettingsForm.cs %COMMON%
 %CSC% /codepage:65001 /noconfig /target:exe /out:raspberry\AntennaServer.exe /r:System.dll /r:System.Core.dll AntennaServer.cs %COMMON%
 ```
 Prima di ricompilare chiudere `AntennaSwitch.exe` (il file è in uso).
@@ -157,6 +170,8 @@ Prima di ricompilare chiudere `AntennaSwitch.exe` (il file è in uso).
 | `MqttBroker.cs` | broker MQTT minimale |
 | `Settings.cs`, `Bands.cs` | configurazione `.ini` e tabella delle bande |
 | `AntennaSwitch.cs` | finestra Windows |
+| `SettingsForm.cs` | finestra Impostazioni |
+| `Theme.cs` | tema scuro e controlli disegnati (riquadri antenna, indicatori, interruttori) |
 | `AntennaServer.cs` | server senza interfaccia (Raspberry, Mono) |
 
 ## Download
